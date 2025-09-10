@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wettbewerbsfaktor KI für den Mittelstand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals & Muted Teal -->
+    <!-- Application Structure Plan: Die App ist als interaktives Dashboard mit thematischen Sektionen konzipiert. Anstatt einer linearen Berichtsstruktur ermöglicht dies einen explorativen Zugang. Der Nutzer startet mit den wichtigsten Kennzahlen (Key Insights), kann dann in die Bereiche "Potenziale" und "Herausforderungen" eintauchen und schließt mit konkreten "Handlungsempfehlungen" ab. Diese Struktur wurde gewählt, um komplexe Informationen schnell erfassbar und je nach Nutzerinteresse vertiefbar zu machen, was die Benutzerfreundlichkeit und das Engagement erhöht. Interaktionen wie klickbare Diagramme und ausklappbare Prozessschritte fördern die Auseinandersetzung mit dem Inhalt. -->
+    <!-- Visualization & Content Choices: 
+        - Key Insights: Report Info -> Wichtige Statistiken zur KI-Adaption. Goal -> Informieren. Viz/Presentation -> Große, klare Kennzahlen in Karten. Interaction -> Keine, Fokus auf schnelle Lesbarkeit. Justification -> Direkter, schneller Überblick über die wichtigsten Fakten. Library -> HTML/Tailwind.
+        - Potenziale: Report Info -> Hauptvorteile von KI. Goal -> Vergleichen & Vertiefen. Viz/Presentation -> Horizontales Balkendiagramm. Interaction -> Klick auf Balken zeigt Detailtext an. Justification -> Ermöglicht direkten Vergleich der Wichtigkeit und bietet kontextbezogene Details bei Bedarf. Library -> Chart.js.
+        - Herausforderungen: Report Info -> Größte Hürden bei der KI-Einführung. Goal -> Organisieren & Vergleichen. Viz/Presentation -> Donut-Diagramm. Interaction -> Hover-Effekt mit Tooltips. Justification -> Zeigt klar die prozentuale Verteilung der Herausforderungen. Library -> Chart.js.
+        - Handlungsempfehlungen: Report Info -> Schritte zur erfolgreichen Implementierung. Goal -> Anleiten. Viz/Presentation -> Grafischer Prozessablauf. Interaction -> Klick auf Schritt blendet Details ein. Justification -> Visuell ansprechender und leichter verständlich als eine reine Textliste. Library -> HTML/Tailwind.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .nav-link.active {
+            color: #4E8098;
+            border-bottom-color: #4E8098;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">KI im Mittelstand</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#insights" class="nav-link pb-1 border-b-2 border-transparent hover:text-[#4E8098] hover:border-[#4E8098]">Einblicke</a>
+                <a href="#potential" class="nav-link pb-1 border-b-2 border-transparent hover:text-[#4E8098] hover:border-[#4E8098]">Potenziale</a>
+                <a href="#challenges" class="nav-link pb-1 border-b-2 border-transparent hover:text-[#4E8098] hover:border-[#4E8098]">Herausforderungen</a>
+                <a href="#action" class="nav-link pb-1 border-b-2 border-transparent hover:text-[#4E8098] hover:border-[#4E8098]">Handlungsempfehlungen</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center mb-20">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Wettbewerbsfaktor KI</h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Mehr Effizienz und Innovationskraft für den Mittelstand. Ein interaktiver Überblick basierend auf den Erkenntnissen des Ludwigsfelder Wirtschaftsforums.</p>
+        </section>
+
+        <section id="insights" class="mb-20">
+            <h3 class="text-3xl font-bold text-center mb-2">Die Lage im Überblick</h3>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Dieser Bereich bietet Ihnen einen schnellen Überblick über die wichtigsten Kennzahlen zur KI-Nutzung im deutschen Mittelstand. Diese Daten bilden die Grundlage, um die Relevanz des Themas einzuordnen und die nachfolgenden Analysen zu kontextualisieren.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-5xl font-bold text-[#4E8098] mb-2">15%</p>
+                    <p class="text-lg font-semibold text-gray-700">der KMU nutzen bereits KI-Anwendungen</p>
+                    <p class="text-sm text-gray-500 mt-2">(Quelle: KfW Research, 2024)</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-5xl font-bold text-[#4E8098] mb-2">+40%</p>
+                    <p class="text-lg font-semibold text-gray-700">Effizienzsteigerung in der Produktion</p>
+                     <p class="text-sm text-gray-500 mt-2">(Potenzial laut Fraunhofer-Institut)</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md text-center transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-5xl font-bold text-[#4E8098] mb-2">68%</p>
+                    <p class="text-lg font-semibold text-gray-700">sehen Fachkräftemangel als größte Hürde</p>
+                     <p class="text-sm text-gray-500 mt-2">(Bitkom-Studie, 2024)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="potential" class="mb-20">
+            <h3 class="text-3xl font-bold text-center mb-2">Das KI-Potenzial entdecken</h3>
+             <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Künstliche Intelligenz ist mehr als nur ein Schlagwort. In diesem Abschnitt visualisieren wir die konkreten Vorteile, die KI dem Mittelstand bietet. Interagieren Sie mit dem Diagramm, um zu verstehen, in welchen Bereichen die größten Potenziale liegen und welche spezifischen Anwendungsfälle sich dahinter verbergen.</p>
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 text-gray-800">Hauptvorteile durch KI-Einsatz</h4>
+                        <p class="text-gray-600 mb-6">Klicken Sie auf einen Balken, um mehr über die spezifischen Vorteile und Anwendungsfälle in diesem Bereich zu erfahren.</p>
+                        <div id="potential-details" class="bg-[#F8F7F4] p-6 rounded-lg min-h-[150px] transition-all duration-300">
+                             <h5 class="font-bold text-lg mb-2 text-gray-700">Bitte wählen Sie einen Bereich aus</h5>
+                             <p class="text-gray-600">Die Details werden hier angezeigt.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="potentialChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges" class="mb-20">
+            <h3 class="text-3xl font-bold text-center mb-2">Herausforderungen und Lösungen</h3>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Die Einführung von KI ist nicht ohne Hürden. Hier untersuchen wir die häufigsten Herausforderungen, mit denen mittelständische Unternehmen konfrontiert sind. Das Diagramm zeigt die Verteilung der größten Bedenken. Erfahren Sie, wie Sie diese Hindernisse strategisch überwinden können.</p>
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="challengesChart"></canvas>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold mb-4 text-gray-800">Typische Hürden überwinden</h4>
+                        <ul class="space-y-4">
+                            <li><strong class="text-[#4E8098]">Fachkräftemangel:</strong> Weiterbildungsprogramme und Kooperationen mit Hochschulen schaffen internes Know-how.</li>
+                            <li><strong class="text-[#4E8098]">Hohe Investitionskosten:</strong> Cloud-basierte KI-Services (SaaS) und staatliche Förderprogramme reduzieren die Einstiegshürde.</li>
+                            <li><strong class="text-[#4E8098]">Datenqualität & -sicherheit:</strong> Aufbau einer soliden Datenstrategie und Nutzung zertifizierter, DSGVO-konformer Lösungen sind essenziell.</li>
+                             <li><strong class="text-[#4E8098]">Fehlende Strategie:</strong> Beginnen Sie mit klar definierten Pilotprojekten, um den Nutzen zu demonstrieren und eine Roadmap zu entwickeln.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="action" class="mb-20">
+            <h3 class="text-3xl font-bold text-center mb-2">Handlungsempfehlungen für den Einstieg</h3>
+             <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Der Weg zur KI-Integration muss nicht kompliziert sein. Dieser interaktive Fahrplan zeigt einen bewährten 4-Schritte-Prozess für den erfolgreichen Einstieg. Klicken Sie auf die einzelnen Phasen, um detaillierte Empfehlungen und nächste Schritte zu erhalten.</p>
+            <div class="relative">
+                <div class="border-l-4 border-[#4E8098] absolute h-full top-0 left-4 md:left-1/2 md:-translate-x-1/2"></div>
+                <div class="space-y-12">
+
+                    <div class="action-step pl-10 md:pl-0 relative cursor-pointer" data-step="1">
+                        <div class="md:flex items-center">
+                            <div class="md:w-1/2 md:pr-8">
+                                <div class="bg-white p-6 rounded-xl shadow-md">
+                                    <p class="text-sm font-semibold text-[#4E8098]">Schritt 1</p>
+                                    <h4 class="text-xl font-bold">Analyse & Strategie</h4>
+                                    <div class="action-details hidden mt-2 text-gray-600">
+                                        Identifizieren Sie konkrete Anwendungsfälle, in denen KI den größten Mehrwert schaffen kann (z.B. Automatisierung von Routineaufgaben, Optimierung der Lagerhaltung). Definieren Sie klare, messbare Ziele für Ihr erstes KI-Projekt.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                        </div>
+                        <div class="absolute top-1/2 -translate-y-1/2 -left-1.5 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-[#4E8098] border-4 border-[#F8F7F4] text-white flex items-center justify-center font-bold">1</div>
+                    </div>
+                    
+                    <div class="action-step pl-10 md:pl-0 relative cursor-pointer" data-step="2">
+                         <div class="md:flex items-center flex-row-reverse">
+                            <div class="md:w-1/2 md:pl-8">
+                                 <div class="bg-white p-6 rounded-xl shadow-md">
+                                     <p class="text-sm font-semibold text-[#4E8098]">Schritt 2</p>
+                                     <h4 class="text-xl font-bold">Pilotprojekt starten</h4>
+                                     <div class="action-details hidden mt-2 text-gray-600">
+                                         Beginnen Sie mit einem überschaubaren Projekt mit klarem Nutzen. Nutzen Sie "Low-Code" oder "No-Code" KI-Plattformen, um schnell erste Ergebnisse zu erzielen, ohne tiefes Programmierwissen aufbauen zu müssen.
+                                     </div>
+                                 </div>
+                             </div>
+                             <div class="hidden md:block md:w-1/2"></div>
+                         </div>
+                         <div class="absolute top-1/2 -translate-y-1/2 -left-1.5 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-[#4E8098] border-4 border-[#F8F7F4] text-white flex items-center justify-center font-bold">2</div>
+                    </div>
+                    
+                     <div class="action-step pl-10 md:pl-0 relative cursor-pointer" data-step="3">
+                        <div class="md:flex items-center">
+                            <div class="md:w-1/2 md:pr-8">
+                                <div class="bg-white p-6 rounded-xl shadow-md">
+                                    <p class="text-sm font-semibold text-[#4E8098]">Schritt 3</p>
+                                    <h4 class="text-xl font-bold">Mitarbeiter befähigen</h4>
+                                     <div class="action-details hidden mt-2 text-gray-600">
+                                        Kommunizieren Sie die Vorteile der KI-Einführung transparent und bauen Sie Ängste ab. Investieren Sie in Schulungen und Weiterbildungen, um die notwendigen Kompetenzen im Umgang mit den neuen Werkzeugen im Team aufzubauen.
+                                     </div>
+                                </div>
+                            </div>
+                            <div class="hidden md:block md:w-1/2"></div>
+                        </div>
+                        <div class="absolute top-1/2 -translate-y-1/2 -left-1.5 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-[#4E8098] border-4 border-[#F8F7F4] text-white flex items-center justify-center font-bold">3</div>
+                    </div>
+
+                    <div class="action-step pl-10 md:pl-0 relative cursor-pointer" data-step="4">
+                         <div class="md:flex items-center flex-row-reverse">
+                            <div class="md:w-1/2 md:pl-8">
+                                 <div class="bg-white p-6 rounded-xl shadow-md">
+                                     <p class="text-sm font-semibold text-[#4E8098]">Schritt 4</p>
+                                     <h4 class="text-xl font-bold">Evaluieren & Skalieren</h4>
+                                     <div class="action-details hidden mt-2 text-gray-600">
+                                         Messen Sie den Erfolg Ihres Pilotprojekts anhand der zuvor definierten Ziele. Nutzen Sie die gewonnenen Erkenntnisse, um die KI-Strategie zu verfeinern und die Anwendung auf weitere Unternehmensbereiche auszuweiten.
+                                     </div>
+                                 </div>
+                             </div>
+                             <div class="hidden md:block md:w-1/2"></div>
+                         </div>
+                         <div class="absolute top-1/2 -translate-y-1/2 -left-1.5 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-[#4E8098] border-4 border-[#F8F7F4] text-white flex items-center justify-center font-bold">4</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-white border-t mt-12">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-600">
+             <p class="font-bold">Eine interaktive Aufbereitung zum 6. Ludwigsfelder Wirtschaftsforum</p>
+             <p>&copy; 2025 Wirtschaftsforum Ludwigsfelde. Alle Rechte vorbehalten.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const potentialData = {
+                labels: ['Prozessoptimierung', 'Innovationskraft', 'Kundenservice', 'Entscheidungsfindung'],
+                datasets: [{
+                    label: 'Potenzial-Score',
+                    data: [90, 85, 75, 70],
+                    backgroundColor: '#4E8098',
+                    borderColor: '#416A7E',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    barPercentage: 0.6,
+                }],
+                details: [
+                    { 
+                        title: "Effizienz durch Prozessoptimierung", 
+                        text: "KI automatisiert repetitive Aufgaben, optimiert Lieferketten durch Predictive Analytics und ermöglicht eine vorausschauende Wartung (Predictive Maintenance) von Maschinen, was Ausfallzeiten minimiert." 
+                    },
+                    { 
+                        title: "Gesteigerte Innovationskraft", 
+                        text: "KI-Systeme können große Datenmengen analysieren, um neue Markttrends zu erkennen, personalisierte Produkte zu entwickeln und F&E-Prozesse zu beschleunigen." 
+                    },
+                    { 
+                        title: "Verbesserter Kundenservice", 
+                        text: "Intelligente Chatbots bieten 24/7-Support, während KI-gestützte CRM-Systeme dabei helfen, Kundenbedürfnisse besser zu verstehen und personalisierte Angebote zu erstellen." 
+                    },
+                    { 
+                        title: "Datenbasierte Entscheidungsfindung", 
+                        text: "KI analysiert komplexe Geschäftsdaten in Echtzeit und liefert fundierte Prognosen und Handlungsempfehlungen. Dies reduziert das Risiko von Fehlentscheidungen." 
+                    },
+                ]
+            };
+
+            const challengesData = {
+                labels: ['Fachkräftemangel', 'Kosten', 'Datenqualität', 'Fehlende Strategie', 'Integration'],
+                datasets: [{
+                    label: 'Herausforderungen in %',
+                    data: [35, 25, 20, 15, 5],
+                    backgroundColor: ['#4E8098', '#6895A9', '#82ABB9', '#9BC1CA', '#B5D7DB'],
+                    hoverOffset: 4
+                }]
+            };
+
+            const potentialDetailsEl = document.getElementById('potential-details');
+            const potentialChartCtx = document.getElementById('potentialChart').getContext('2d');
+            let potentialChart = new Chart(potentialChartCtx, {
+                type: 'bar',
+                data: potentialData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: '#4A4A4A',
+                            titleFont: { weight: 'bold' },
+                            bodyFont: { size: 12 },
+                            padding: 10,
+                            cornerRadius: 4,
+                            displayColors: false,
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        },
+                        y: {
+                             grid: {
+                                display: false
+                            },
+                             ticks: {
+                                font: {
+                                    family: "'Inter', sans-serif",
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const detail = potentialData.details[index];
+                            potentialDetailsEl.innerHTML = `
+                                <h5 class="font-bold text-lg mb-2 text-gray-700">${detail.title}</h5>
+                                <p class="text-gray-600">${detail.text}</p>
+                            `;
+                        }
+                    },
+                    onHover: (event, chartElement) => {
+                        event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                    }
+                }
+            });
+
+            const challengesChartCtx = document.getElementById('challengesChart').getContext('2d');
+            let challengesChart = new Chart(challengesChartCtx, {
+                type: 'doughnut',
+                data: challengesData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                           position: 'right',
+                           labels: {
+                               font: {
+                                   family: "'Inter', sans-serif",
+                                    size: 14
+                               },
+                               boxWidth: 20,
+                               padding: 15
+                           }
+                        },
+                         tooltip: {
+                            backgroundColor: '#4A4A4A',
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const actionSteps = document.querySelectorAll('.action-step');
+            actionSteps.forEach(step => {
+                step.addEventListener('click', () => {
+                    const details = step.querySelector('.action-details');
+                    details.classList.toggle('hidden');
+                });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
